@@ -1,8 +1,8 @@
 import 'dart:io';
 
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_utils/utils/log_utils.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:toastification/toastification.dart';
 
 void toast(level, icon, message, {type = ToastificationType.success}) {
@@ -12,7 +12,7 @@ void toast(level, icon, message, {type = ToastificationType.success}) {
     description: RichText(
       text: TextSpan(
         text: message,
-        style: const TextStyle(color: CupertinoColors.black),
+        style: const TextStyle(color: Colors.black87),
       ),
     ),
     title: Text(level),
@@ -25,22 +25,22 @@ void toast(level, icon, message, {type = ToastificationType.success}) {
     showIcon: true,
     pauseOnHover: false,
     dragToClose: true,
-    backgroundColor: CupertinoColors.black.withValues(alpha: 0.24),
+    backgroundColor: Colors.black38,
     // applyBlurEffect: true,
   );
   // }
 }
 
 void toastInfo(message) {
-  toast('Information', CupertinoIcons.info, message, type: ToastificationType.success);
+  toast('Information', Icons.info, message, type: ToastificationType.success);
 }
 
 void toastWarn(message) {
-  toast('Warning', CupertinoIcons.exclamationmark_triangle, message, type: ToastificationType.warning);
+  toast('Warning', Icons.warning, message, type: ToastificationType.warning);
 }
 
 void toastError(message) {
-  toast('Error', CupertinoIcons.xmark_circle, message, type: ToastificationType.error);
+  toast('Error', Icons.error, message, type: ToastificationType.error);
 }
 
 void configureFlutterErrorHandling() {
@@ -49,9 +49,12 @@ void configureFlutterErrorHandling() {
   };
 
   ErrorWidget.builder = (FlutterErrorDetails details) {
-    return CupertinoPageScaffold(
-      navigationBar: const CupertinoNavigationBar(middle: Text('An error occurred')),
-      child: Center(child: Text(details.toString())),
+    return Scaffold(
+      appBar: AppBar(
+        backgroundColor: Colors.red.withValues(alpha: 0.5),
+        title: const Text('An error occurred'),
+      ),
+      body: Center(child: Text(details.toString())),
     );
   };
 }
