@@ -74,3 +74,13 @@ bool isLinux() {
     return Platform.isLinux;
   }
 }
+
+double? calculateContainerWidth(BuildContext context) {
+  final size = MediaQuery.of(context).size;
+  if (size.shortestSide <= 600) {
+    return null;
+  }
+  final diff = (size.width - 600) / 100;
+  final divisor = diff < 3 ? diff : 3;
+  return size.width / divisor;
+}

@@ -23,3 +23,15 @@ String formatMilliSec(String ms) {
   var dt = DateTime.fromMillisecondsSinceEpoch(int.parse(ms));
   return GetTimeAgo.parse(dt);
 }
+
+Future<void> sleepByMs(int ms) {
+  return Future.delayed(Duration(milliseconds: ms));
+}
+
+String getSystemTime() {
+  final now = DateTime.now();
+  final hh = now.hour.toString().padLeft(2, '0');
+  final mm = now.minute.toString().padLeft(2, '0');
+  final ss = now.second.toString().padLeft(2, '0');
+  return '[$hh:$mm:$ss] ';
+}

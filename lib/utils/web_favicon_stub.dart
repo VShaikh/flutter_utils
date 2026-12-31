@@ -1,0 +1,1 @@
+void setWebFavicon(String href) {}

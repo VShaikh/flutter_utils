@@ -91,3 +91,31 @@ Future<void> moveFile(String sourcePath, String newPath) async {
     addDebug('Error moving file: $e');
   }
 }
+
+Future<List<String>> getFolderNames(String path) async {
+  final dir = Directory(path);
+  if (!await dir.exists()) {
+    throw FileSystemException('Directory does not exist', path);
+  }
+  final entities = await dir.list(recursive: false).toList();
+  return entities.whereType<Directory>().map((d) => d.path.split(Platform.pathSeparator).last).toList();
+}
+
+Future<List<String>> getFileNames(String path) async {
+  final dir = Directory(path);
+  if (!await dir.exists()) return [];
+  final entities = await dir.list(recursive: true).toList();
+  return entities.whereType<File>().map((f) => f.path.split(Platform.pathSeparator).last).toList();
+}
+
+Future<List<String>> getFilesByExtension(String path, String extension) async {
+  final dir = Directory(path);
+  if (!await dir.exists()) return [];
+  final normalizedExt = extension.startsWith('.') ? extension.toLowerCase() : '.${extension.toLowerCase()}';
+  final entities = await dir.list(recursive: true).toList();
+  return entities
+      .whereType<File>()
+      .where((file) => file.path.toLowerCase().endsWith(normalizedExt))
+      .map((f) => f.path.split(Platform.pathSeparator).last)
+      .toList();
+}
